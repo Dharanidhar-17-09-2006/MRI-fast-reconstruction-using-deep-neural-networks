@@ -1,0 +1,9 @@
+[knee_singlecoil_val] fetching first 400 MB in 16 chunks, started 19:11:38
+curl: (56) Recv failure: Connection was reset
+curl: (56) Recv failure: Connection was reset
+[knee_singlecoil_val] only 14/16 chunks complete (2 bad). Re-run to retry.
+[knee_singlecoil_train] fetching first 300 MB in 12 chunks, started 19:13:38
+[knee_singlecoil_train] done 19:42:38: 3 complete .h5 files, 277M
+[brain_multicoil_val_batch_0] fetching first 1000 MB in 40 chunks, started 19:42:38
+[brain_multicoil_val_batch_0] done 20:40:54: 4 complete .h5 files, 1.5G
+ALL DONE 20:40:55

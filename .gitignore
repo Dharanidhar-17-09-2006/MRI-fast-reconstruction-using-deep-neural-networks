@@ -1,0 +1,11 @@
+*.h5
+*.tar.xz
+.venv/
+data/
+data_compact/
+data_sample/
+data_sample_compact/
+links.txt
+logs/
+runs/
+runs_smoke/

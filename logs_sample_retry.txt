@@ -1,0 +1,5 @@
+[knee_singlecoil_val] fetching first 400 MB in 16 chunks, started 20:41:05
+[knee_singlecoil_val] done 20:52:46: 4 complete .h5 files, 385M
+[knee_singlecoil_train] already done
+[brain_multicoil_val_batch_0] already done
+ALL DONE 20:52:47
