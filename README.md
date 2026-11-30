@@ -61,13 +61,13 @@ Complex k-space is represented using separate real and imaginary channels.
 The Baseline predicts k-space from two channels:
 
 $$
-\hat{k} = f_\theta\left(\operatorname{Re}(k_{us}),\ \operatorname{Im}(k_{us})\right)
+\hat{k} = f_\theta\left(\mathrm{Re}(k_{us}),\ \mathrm{Im}(k_{us})\right)
 $$
 
 MA-RECON receives the additional mask channel and uses residual learning:
 
 $$
-\hat{k} = k_{us} + f_\theta\left(\operatorname{Re}(k_{us}),\ \operatorname{Im}(k_{us}),\ M\right)
+\hat{k} = k_{us} + f_\theta\left(\mathrm{Re}(k_{us}),\ \mathrm{Im}(k_{us}),\ M\right)
 $$
 
 The network predicts a residual correction, not the final magnitude MRI image.
