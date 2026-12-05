@@ -1,0 +1,36 @@
+Q3: no fixes. PSNR (dB) and SSIM, mean over scans  [slides 13, 19]
+set   mask         R |     ZF  Fixed   Base     MA |     ZF  Fixed   Base     MA | PSNR minus ZF: Fixed / Base / MA
+Knee  equispaced   4 |  29.29  30.26  30.39  30.42 |  0.650  0.680  0.683  0.684 | +0.97 / +1.10 / +1.13
+Knee  equispaced   8 |  26.71  27.01  27.10  27.02 |  0.544  0.568  0.571  0.571 | +0.29 / +0.39 / +0.31
+Knee  random       4 |  29.23  29.63  29.58  29.56 |  0.650  0.660  0.652  0.661 | +0.40 / +0.36 / +0.33
+Knee  random       8 |  26.53  26.62  26.44  26.62 |  0.543  0.554  0.543  0.563 | +0.09 / -0.10 / +0.08
+Brain equispaced   4 |  28.38  24.09  25.69  28.36 |  0.746  0.529  0.607  0.716 | -4.29 / -2.69 / -0.02
+Brain equispaced   8 |  25.43  21.54  22.32  24.73 |  0.694  0.430  0.476  0.634 | -3.90 / -3.12 / -0.71
+Brain random       4 |  28.27  24.29  23.37  25.75 |  0.747  0.535  0.485  0.680 | -3.98 / -4.91 / -2.52
+Brain random       8 |  25.28  21.73  20.58  23.59 |  0.690  0.454  0.401  0.614 | -3.55 / -4.70 / -1.69
+
+Q4: brain, PSNR minus zero-filling, mean of the 4 brain settings  [slide 17 chart]
+baseline  original -3.86 | +DC -3.15 | +norm +0.19 | +both +0.24 | retrained with both +0.37
+marecon   original -1.23 | +DC -0.28 | +norm +0.13 | +both +0.30 | retrained with both +0.36
+
+Retrained with norm + DC: PSNR (dB) and SSIM  [slide 20; slide 17 stat cards]
+Knee  equispaced   4 | ZF  29.29 | Base  30.22 (+0.92) | MA  30.29 (+1.00) | MA-Base +0.08 | SSIM ZF 0.650 Base 0.671 MA 0.673 | vs old: Base -0.17 MA -0.13
+Knee  equispaced   8 | ZF  26.71 | Base  27.15 (+0.43) | MA  27.29 (+0.57) | MA-Base +0.14 | SSIM ZF 0.544 Base 0.567 MA 0.570 | vs old: Base +0.05 MA +0.26
+Knee  random       4 | ZF  29.23 | Base  29.89 (+0.66) | MA  29.91 (+0.69) | MA-Base +0.02 | SSIM ZF 0.650 Base 0.665 MA 0.665 | vs old: Base +0.31 MA +0.36
+Knee  random       8 | ZF  26.53 | Base  26.98 (+0.44) | MA  27.06 (+0.53) | MA-Base +0.09 | SSIM ZF 0.543 Base 0.562 MA 0.564 | vs old: Base +0.54 MA +0.44
+Brain equispaced   4 | ZF  28.38 | Base  28.97 (+0.59) | MA  28.94 (+0.55) | MA-Base -0.04 | SSIM ZF 0.746 Base 0.746 MA 0.738 | vs old: Base +3.28 MA +0.57
+Brain equispaced   8 | ZF  25.43 | Base  25.61 (+0.18) | MA  25.64 (+0.20) | MA-Base +0.03 | SSIM ZF 0.694 Base 0.683 MA 0.675 | vs old: Base +3.30 MA +0.91
+Brain random       4 | ZF  28.27 | Base  28.81 (+0.54) | MA  28.77 (+0.50) | MA-Base -0.04 | SSIM ZF 0.747 Base 0.752 MA 0.740 | vs old: Base +5.45 MA +3.02
+Brain random       8 | ZF  25.28 | Base  25.45 (+0.17) | MA  25.46 (+0.18) | MA-Base +0.01 | SSIM ZF 0.690 Base 0.681 MA 0.671 | vs old: Base +4.87 MA +1.87
+
+Test-time fixes on the Q3 models (PSNR change vs no fix, range over the 4 settings of a set)
+fixed     brain: DC alone +0.43 to +0.92, norm alone +3.50 to +4.44 | knee: both fixes -0.53 to +0.00
+baseline  brain: DC alone +0.45 to +1.02, norm alone +3.20 to +5.06 | knee: both fixes -0.55 to +0.21
+marecon   brain: DC alone +0.40 to +1.94, norm alone +0.60 to +2.56 | knee: both fixes -0.29 to +0.08
+
+Training time (sum of epoch_min in history.csv)
+fixed       10 epochs, 91 min
+baseline    10 epochs, 62 min
+marecon     10 epochs, 70 min
+baseline_nd 10 epochs, 70 min
+marecon_nd  10 epochs, 64 min

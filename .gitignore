@@ -7,5 +7,10 @@ data_sample/
 data_sample_compact/
 links.txt
 logs/
-runs/
-runs_smoke/
+# model checkpoints (30-60 MB each; recreated by run_experiments.sh / run_q4_train.sh).
+# The rest of runs/ and runs_smoke/ (configs, histories, per-scan CSVs) is kept: analysis/ reads it.
+*.pt
+# third-party code and annotations, cloned / downloaded separately
+PD_Recon/
+fastmri-plus/
+__pycache__/

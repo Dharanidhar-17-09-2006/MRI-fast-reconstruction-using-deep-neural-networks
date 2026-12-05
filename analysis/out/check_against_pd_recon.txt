@@ -1,0 +1,13 @@
+PD_Recon checkout: PD_Recon  commit 8a7cc0eb378bb40348a8660f9746069ffb388405
+
+[1] Model file marecon\pd_recon_models.py vs PD_Recon models/single_coil_models.py
+    header comment lines we added: 2
+    remaining 369 lines identical to the authors' file: YES
+
+[2] Data consistency in the authors' networks (Baseline = KspaceResUnet, MA-RECON = KspaceMaskResUnet)
+    KspaceResUnet: marecon\pd_recon_models.py:178 (commented out)  # output = DataConsist(output, image, mask)
+    KspaceMaskResUnet: no DataConsist call at all
+    DataConsist defined in this file: no
+
+[3] make_mask vs the authors' apply_mask, seeds 0..1999 per setting
+    48000 masks compared (4 widths x 3 types x 2 accelerations x 2000 seeds): 48000 identical, 0 different

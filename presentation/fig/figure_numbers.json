@@ -1,0 +1,34 @@
+{
+ "knee_zero_filled": {
+  "equi_R4": {
+   "psnr": 31.0,
+   "lines": 80
+  },
+  "rand_R4": {
+   "psnr": 31.08,
+   "lines": 80
+  },
+  "equi_R8": {
+   "psnr": 27.72,
+   "lines": 40
+  }
+ },
+ "knee_slice": {
+  "file": "file1000190.h5",
+  "slice": 18,
+  "psnr_zf": 31.16,
+  "psnr_marecon_q3": 32.68
+ },
+ "brain_slice": {
+  "file": "file_brain_AXT2_200_6002208.h5",
+  "slice": 8,
+  "mask": "offset_equispaced R=4, seed = index",
+  "psnr": {
+   "zf": 26.31,
+   "baseline": 21.52,
+   "marecon": 26.34,
+   "baseline_nd": 26.56,
+   "marecon_nd": 26.5
+  }
+ }
+}

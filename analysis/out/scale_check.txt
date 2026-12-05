@@ -1,0 +1,2 @@
+baseline s=0.2: correction changes 0.2% (exact scaling 80%) | s=0.4: correction changes 0.2% (exact scaling 60%) | s=2.5: correction changes 0.4% (exact scaling 150%)
+marecon s=0.2: correction changes 86.3% (exact scaling 80%) | s=0.4: correction changes 67.9% (exact scaling 60%) | s=2.5: correction changes 187.6% (exact scaling 150%)

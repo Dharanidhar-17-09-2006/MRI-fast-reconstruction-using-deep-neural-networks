@@ -1,0 +1,6 @@
+device cuda | train 275 scans / 9770 slices | val 20 scans / 704 slices | model mask_resnet | train mask offset_equispaced
+  epoch 1 step 2500/9770  l1 0.616  10.3 it/s  ~12 min left in epoch
+  epoch 1 step 5000/9770  l1 0.611  9.8 it/s  ~8 min left in epoch
+  epoch 1 step 7500/9770  l1 0.611  9.6 it/s  ~4 min left in epoch
+epoch 1/1: train l1 0.612 | val l1 0.589 PSNR 28.77 SSIM 0.6303 (zero-filled 28.77 / 0.6303) | 15.5 min
+done

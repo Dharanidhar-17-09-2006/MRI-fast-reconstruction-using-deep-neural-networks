@@ -92,6 +92,8 @@ The k-space of the brain scans is **2 to 3 times weaker** than knee. Over 25 ran
 | Knee train | 3.5e-5 | 2.1e-5 to 2.7e-4 |
 | Brain | 1.7e-5 | 4.4e-6 to 7.0e-5 |
 
+> **Update (recomputed on all scans, `python -m analysis.signal_strength`):** median k-space RMS is 5.56e-5 for the 275 knee training scans and 1.71e-5 for the 86 brain scans, a ratio of 3.2 (central 4% of columns: 3.1; image peak: 3.5). So brain is about 3 times weaker; the 25-scan sample above underestimated the knee level. Details: `analysis/out/signal_strength.txt`.
+
 The networks never saw brain-level signal strength in training. So the correction they add is the wrong size for brain data. On top of that, without data consistency they also change the lines that were actually measured.
 
 ## The two fixes (`marecon/metrics.py`, flags of `marecon.evaluate`)

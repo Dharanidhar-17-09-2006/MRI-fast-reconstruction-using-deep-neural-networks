@@ -1,0 +1,233 @@
+== training fixed (00:22)
+device cuda | train 275 scans / 9770 slices | val 40 scans / 1410 slices | model resnet | train mask fixed_equispaced
+  epoch 1 step 500/2442  l1_image 0.911  8.0 it/s  ~4 min left in epoch
+  epoch 1 step 1000/2442  l1_image 0.896  8.1 it/s  ~3 min left in epoch
+  epoch 1 step 1500/2442  l1_image 0.892  8.0 it/s  ~2 min left in epoch
+  epoch 1 step 2000/2442  l1_image 0.884  7.9 it/s  ~1 min left in epoch
+epoch 1/10: train l1_image 0.878 | val l1 0.633 PSNR 29.76 SSIM 0.6628 (zero-filled 29.03 / 0.6348) | 5.9 min
+  epoch 2 step 500/2442  l1_image 0.863  7.4 it/s  ~4 min left in epoch
+  epoch 2 step 1000/2442  l1_image 0.860  6.8 it/s  ~4 min left in epoch
+  epoch 2 step 1500/2442  l1_image 0.856  6.7 it/s  ~2 min left in epoch
+  epoch 2 step 2000/2442  l1_image 0.854  6.6 it/s  ~1 min left in epoch
+epoch 2/10: train l1_image 0.851 | val l1 0.630 PSNR 29.86 SSIM 0.6645 (zero-filled 29.03 / 0.6348) | 6.8 min
+  epoch 3 step 500/2442  l1_image 0.853  6.8 it/s  ~5 min left in epoch
+  epoch 3 step 1000/2442  l1_image 0.845  5.8 it/s  ~4 min left in epoch
+  epoch 3 step 1500/2442  l1_image 0.845  6.2 it/s  ~3 min left in epoch
+  epoch 3 step 2000/2442  l1_image 0.841  6.3 it/s  ~1 min left in epoch
+epoch 3/10: train l1_image 0.841 | val l1 0.635 PSNR 29.91 SSIM 0.6651 (zero-filled 29.03 / 0.6348) | 8.1 min
+  epoch 4 step 500/2442  l1_image 0.835  6.7 it/s  ~5 min left in epoch
+  epoch 4 step 1000/2442  l1_image 0.835  6.2 it/s  ~4 min left in epoch
+  epoch 4 step 1500/2442  l1_image 0.837  6.3 it/s  ~3 min left in epoch
+  epoch 4 step 2000/2442  l1_image 0.835  6.3 it/s  ~1 min left in epoch
+epoch 4/10: train l1_image 0.835 | val l1 0.627 PSNR 29.93 SSIM 0.6664 (zero-filled 29.03 / 0.6348) | 7.2 min
+  epoch 5 step 500/2442  l1_image 0.826  6.6 it/s  ~5 min left in epoch
+  epoch 5 step 1000/2442  l1_image 0.823  6.3 it/s  ~4 min left in epoch
+  epoch 5 step 1500/2442  l1_image 0.828  6.4 it/s  ~2 min left in epoch
+  epoch 5 step 2000/2442  l1_image 0.833  6.5 it/s  ~1 min left in epoch
+epoch 5/10: train l1_image 0.831 | val l1 0.627 PSNR 29.95 SSIM 0.6671 (zero-filled 29.03 / 0.6348) | 7.2 min
+  epoch 6 step 500/2442  l1_image 0.832  6.7 it/s  ~5 min left in epoch
+  epoch 6 step 1000/2442  l1_image 0.830  6.7 it/s  ~4 min left in epoch
+  epoch 6 step 1500/2442  l1_image 0.828  6.6 it/s  ~2 min left in epoch
+  epoch 6 step 2000/2442  l1_image 0.829  6.4 it/s  ~1 min left in epoch
+epoch 6/10: train l1_image 0.827 | val l1 0.627 PSNR 29.97 SSIM 0.6678 (zero-filled 29.03 / 0.6348) | 10.0 min
+  epoch 7 step 500/2442  l1_image 0.822  2.5 it/s  ~13 min left in epoch
+  epoch 7 step 1000/2442  l1_image 0.827  3.4 it/s  ~7 min left in epoch
+  epoch 7 step 1500/2442  l1_image 0.827  3.8 it/s  ~4 min left in epoch
+  epoch 7 step 2000/2442  l1_image 0.825  3.4 it/s  ~2 min left in epoch
+epoch 7/10: train l1_image 0.824 | val l1 0.631 PSNR 30.04 SSIM 0.6683 (zero-filled 29.03 / 0.6348) | 15.0 min
+  epoch 8 step 500/2442  l1_image 0.824  2.8 it/s  ~12 min left in epoch
+  epoch 8 step 1000/2442  l1_image 0.823  2.8 it/s  ~9 min left in epoch
+  epoch 8 step 1500/2442  l1_image 0.819  2.8 it/s  ~6 min left in epoch
+  epoch 8 step 2000/2442  l1_image 0.821  2.8 it/s  ~3 min left in epoch
+epoch 8/10: train l1_image 0.821 | val l1 0.634 PSNR 30.04 SSIM 0.6678 (zero-filled 29.03 / 0.6348) | 16.5 min
+  epoch 9 step 500/2442  l1_image 0.811  2.9 it/s  ~11 min left in epoch
+  epoch 9 step 1000/2442  l1_image 0.812  3.4 it/s  ~7 min left in epoch
+  epoch 9 step 1500/2442  l1_image 0.811  4.2 it/s  ~4 min left in epoch
+  epoch 9 step 2000/2442  l1_image 0.812  4.6 it/s  ~2 min left in epoch
+epoch 9/10: train l1_image 0.811 | val l1 0.624 PSNR 30.10 SSIM 0.6697 (zero-filled 29.03 / 0.6348) | 8.7 min
+  epoch 10 step 500/2442  l1_image 0.821  8.3 it/s  ~4 min left in epoch
+  epoch 10 step 1000/2442  l1_image 0.813  8.2 it/s  ~3 min left in epoch
+  epoch 10 step 1500/2442  l1_image 0.816  8.2 it/s  ~2 min left in epoch
+  epoch 10 step 2000/2442  l1_image 0.811  8.2 it/s  ~1 min left in epoch
+epoch 10/10: train l1_image 0.810 | val l1 0.623 PSNR 30.11 SSIM 0.6698 (zero-filled 29.03 / 0.6348) | 5.6 min
+done
+== training baseline (01:53)
+device cuda | train 275 scans / 9770 slices | val 40 scans / 1410 slices | model resnet | train mask offset_equispaced
+  epoch 1 step 500/2442  l1_image 0.916  8.1 it/s  ~4 min left in epoch
+  epoch 1 step 1000/2442  l1_image 0.902  8.1 it/s  ~3 min left in epoch
+  epoch 1 step 1500/2442  l1_image 0.898  8.1 it/s  ~2 min left in epoch
+  epoch 1 step 2000/2442  l1_image 0.890  8.1 it/s  ~1 min left in epoch
+epoch 1/10: train l1_image 0.884 | val l1 0.628 PSNR 29.70 SSIM 0.6610 (zero-filled 29.00 / 0.6342) | 5.6 min
+  epoch 2 step 500/2442  l1_image 0.868  8.3 it/s  ~4 min left in epoch
+  epoch 2 step 1000/2442  l1_image 0.865  8.1 it/s  ~3 min left in epoch
+  epoch 2 step 1500/2442  l1_image 0.861  7.9 it/s  ~2 min left in epoch
+  epoch 2 step 2000/2442  l1_image 0.858  7.8 it/s  ~1 min left in epoch
+epoch 2/10: train l1_image 0.856 | val l1 0.626 PSNR 29.83 SSIM 0.6632 (zero-filled 29.00 / 0.6342) | 6.2 min
+  epoch 3 step 500/2442  l1_image 0.858  7.9 it/s  ~4 min left in epoch
+  epoch 3 step 1000/2442  l1_image 0.850  7.9 it/s  ~3 min left in epoch
+  epoch 3 step 1500/2442  l1_image 0.849  7.7 it/s  ~2 min left in epoch
+  epoch 3 step 2000/2442  l1_image 0.846  7.8 it/s  ~1 min left in epoch
+epoch 3/10: train l1_image 0.846 | val l1 0.625 PSNR 29.89 SSIM 0.6642 (zero-filled 29.00 / 0.6342) | 6.1 min
+  epoch 4 step 500/2442  l1_image 0.839  7.4 it/s  ~4 min left in epoch
+  epoch 4 step 1000/2442  l1_image 0.840  7.4 it/s  ~3 min left in epoch
+  epoch 4 step 1500/2442  l1_image 0.843  7.4 it/s  ~2 min left in epoch
+  epoch 4 step 2000/2442  l1_image 0.841  7.4 it/s  ~1 min left in epoch
+epoch 4/10: train l1_image 0.840 | val l1 0.622 PSNR 29.92 SSIM 0.6651 (zero-filled 29.00 / 0.6342) | 6.7 min
+  epoch 5 step 500/2442  l1_image 0.831  7.6 it/s  ~4 min left in epoch
+  epoch 5 step 1000/2442  l1_image 0.829  7.5 it/s  ~3 min left in epoch
+  epoch 5 step 1500/2442  l1_image 0.833  7.6 it/s  ~2 min left in epoch
+  epoch 5 step 2000/2442  l1_image 0.839  7.5 it/s  ~1 min left in epoch
+epoch 5/10: train l1_image 0.837 | val l1 0.624 PSNR 29.92 SSIM 0.6658 (zero-filled 29.00 / 0.6342) | 6.5 min
+  epoch 6 step 500/2442  l1_image 0.838  7.8 it/s  ~4 min left in epoch
+  epoch 6 step 1000/2442  l1_image 0.836  7.6 it/s  ~3 min left in epoch
+  epoch 6 step 1500/2442  l1_image 0.835  7.8 it/s  ~2 min left in epoch
+  epoch 6 step 2000/2442  l1_image 0.836  7.8 it/s  ~1 min left in epoch
+epoch 6/10: train l1_image 0.834 | val l1 0.631 PSNR 29.91 SSIM 0.6661 (zero-filled 29.00 / 0.6342) | 5.7 min
+  epoch 7 step 500/2442  l1_image 0.829  8.3 it/s  ~4 min left in epoch
+  epoch 7 step 1000/2442  l1_image 0.834  8.2 it/s  ~3 min left in epoch
+  epoch 7 step 1500/2442  l1_image 0.834  8.2 it/s  ~2 min left in epoch
+  epoch 7 step 2000/2442  l1_image 0.833  8.2 it/s  ~1 min left in epoch
+epoch 7/10: train l1_image 0.831 | val l1 0.626 PSNR 29.98 SSIM 0.6660 (zero-filled 29.00 / 0.6342) | 5.6 min
+  epoch 8 step 500/2442  l1_image 0.833  7.9 it/s  ~4 min left in epoch
+  epoch 8 step 1000/2442  l1_image 0.831  7.8 it/s  ~3 min left in epoch
+  epoch 8 step 1500/2442  l1_image 0.827  7.7 it/s  ~2 min left in epoch
+  epoch 8 step 2000/2442  l1_image 0.829  7.7 it/s  ~1 min left in epoch
+epoch 8/10: train l1_image 0.829 | val l1 0.627 PSNR 29.97 SSIM 0.6655 (zero-filled 29.00 / 0.6342) | 6.4 min
+  epoch 9 step 500/2442  l1_image 0.821  7.8 it/s  ~4 min left in epoch
+  epoch 9 step 1000/2442  l1_image 0.821  7.8 it/s  ~3 min left in epoch
+  epoch 9 step 1500/2442  l1_image 0.821  7.8 it/s  ~2 min left in epoch
+  epoch 9 step 2000/2442  l1_image 0.821  7.7 it/s  ~1 min left in epoch
+epoch 9/10: train l1_image 0.821 | val l1 0.623 PSNR 30.03 SSIM 0.6673 (zero-filled 29.00 / 0.6342) | 6.4 min
+  epoch 10 step 500/2442  l1_image 0.831  7.8 it/s  ~4 min left in epoch
+  epoch 10 step 1000/2442  l1_image 0.822  7.8 it/s  ~3 min left in epoch
+  epoch 10 step 1500/2442  l1_image 0.825  7.6 it/s  ~2 min left in epoch
+  epoch 10 step 2000/2442  l1_image 0.820  7.6 it/s  ~1 min left in epoch
+epoch 10/10: train l1_image 0.819 | val l1 0.623 PSNR 30.04 SSIM 0.6676 (zero-filled 29.00 / 0.6342) | 6.4 min
+done
+== training marecon (02:55)
+device cuda | train 275 scans / 9770 slices | val 40 scans / 1410 slices | model mask_resnet | train mask offset_equispaced
+  epoch 1 step 500/2442  l1_image 0.913  8.0 it/s  ~4 min left in epoch
+  epoch 1 step 1000/2442  l1_image 0.897  7.9 it/s  ~3 min left in epoch
+  epoch 1 step 1500/2442  l1_image 0.885  7.8 it/s  ~2 min left in epoch
+  epoch 1 step 2000/2442  l1_image 0.879  7.8 it/s  ~1 min left in epoch
+epoch 1/10: train l1_image 0.879 | val l1 0.634 PSNR 29.73 SSIM 0.6616 (zero-filled 29.00 / 0.6342) | 6.3 min
+  epoch 2 step 500/2442  l1_image 0.856  7.8 it/s  ~4 min left in epoch
+  epoch 2 step 1000/2442  l1_image 0.860  7.8 it/s  ~3 min left in epoch
+  epoch 2 step 1500/2442  l1_image 0.860  7.8 it/s  ~2 min left in epoch
+  epoch 2 step 2000/2442  l1_image 0.855  7.7 it/s  ~1 min left in epoch
+epoch 2/10: train l1_image 0.853 | val l1 0.630 PSNR 29.82 SSIM 0.6629 (zero-filled 29.00 / 0.6342) | 6.4 min
+  epoch 3 step 500/2442  l1_image 0.842  7.8 it/s  ~4 min left in epoch
+  epoch 3 step 1000/2442  l1_image 0.847  7.8 it/s  ~3 min left in epoch
+  epoch 3 step 1500/2442  l1_image 0.846  7.8 it/s  ~2 min left in epoch
+  epoch 3 step 2000/2442  l1_image 0.849  7.8 it/s  ~1 min left in epoch
+epoch 3/10: train l1_image 0.844 | val l1 0.632 PSNR 29.81 SSIM 0.6647 (zero-filled 29.00 / 0.6342) | 6.4 min
+  epoch 4 step 500/2442  l1_image 0.843  7.8 it/s  ~4 min left in epoch
+  epoch 4 step 1000/2442  l1_image 0.837  7.7 it/s  ~3 min left in epoch
+  epoch 4 step 1500/2442  l1_image 0.835  7.7 it/s  ~2 min left in epoch
+  epoch 4 step 2000/2442  l1_image 0.839  7.6 it/s  ~1 min left in epoch
+epoch 4/10: train l1_image 0.839 | val l1 0.643 PSNR 29.90 SSIM 0.6660 (zero-filled 29.00 / 0.6342) | 6.1 min
+  epoch 5 step 500/2442  l1_image 0.828  7.2 it/s  ~4 min left in epoch
+  epoch 5 step 1000/2442  l1_image 0.832  6.9 it/s  ~3 min left in epoch
+  epoch 5 step 1500/2442  l1_image 0.831  6.9 it/s  ~2 min left in epoch
+  epoch 5 step 2000/2442  l1_image 0.835  6.9 it/s  ~1 min left in epoch
+epoch 5/10: train l1_image 0.835 | val l1 0.633 PSNR 29.92 SSIM 0.6659 (zero-filled 29.00 / 0.6342) | 7.1 min
+  epoch 6 step 500/2442  l1_image 0.833  6.6 it/s  ~5 min left in epoch
+  epoch 6 step 1000/2442  l1_image 0.832  6.3 it/s  ~4 min left in epoch
+  epoch 6 step 1500/2442  l1_image 0.831  5.9 it/s  ~3 min left in epoch
+  epoch 6 step 2000/2442  l1_image 0.832  6.0 it/s  ~1 min left in epoch
+epoch 6/10: train l1_image 0.832 | val l1 0.637 PSNR 29.92 SSIM 0.6653 (zero-filled 29.00 / 0.6342) | 9.2 min
+  epoch 7 step 500/2442  l1_image 0.837  6.1 it/s  ~5 min left in epoch
+  epoch 7 step 1000/2442  l1_image 0.829  6.2 it/s  ~4 min left in epoch
+  epoch 7 step 1500/2442  l1_image 0.827  6.4 it/s  ~2 min left in epoch
+  epoch 7 step 2000/2442  l1_image 0.828  6.7 it/s  ~1 min left in epoch
+epoch 7/10: train l1_image 0.829 | val l1 0.627 PSNR 29.99 SSIM 0.6666 (zero-filled 29.00 / 0.6342) | 8.4 min
+  epoch 8 step 500/2442  l1_image 0.822  7.3 it/s  ~4 min left in epoch
+  epoch 8 step 1000/2442  l1_image 0.822  7.2 it/s  ~3 min left in epoch
+  epoch 8 step 1500/2442  l1_image 0.826  7.0 it/s  ~2 min left in epoch
+  epoch 8 step 2000/2442  l1_image 0.826  7.1 it/s  ~1 min left in epoch
+epoch 8/10: train l1_image 0.826 | val l1 0.626 PSNR 30.01 SSIM 0.6670 (zero-filled 29.00 / 0.6342) | 6.3 min
+  epoch 9 step 500/2442  l1_image 0.806  6.5 it/s  ~5 min left in epoch
+  epoch 9 step 1000/2442  l1_image 0.811  6.8 it/s  ~4 min left in epoch
+  epoch 9 step 1500/2442  l1_image 0.815  7.0 it/s  ~2 min left in epoch
+  epoch 9 step 2000/2442  l1_image 0.815  7.1 it/s  ~1 min left in epoch
+epoch 9/10: train l1_image 0.817 | val l1 0.627 PSNR 30.06 SSIM 0.6682 (zero-filled 29.00 / 0.6342) | 6.4 min
+  epoch 10 step 500/2442  l1_image 0.822  7.1 it/s  ~5 min left in epoch
+  epoch 10 step 1000/2442  l1_image 0.821  6.5 it/s  ~4 min left in epoch
+  epoch 10 step 1500/2442  l1_image 0.817  6.7 it/s  ~2 min left in epoch
+  epoch 10 step 2000/2442  l1_image 0.816  6.7 it/s  ~1 min left in epoch
+epoch 10/10: train l1_image 0.816 | val l1 0.627 PSNR 30.06 SSIM 0.6684 (zero-filled 29.00 / 0.6342) | 7.3 min
+done
+== evaluating (04:05)
+fixed/best.pt on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.63  SSIM 0.6599  NMSE 0.0511
+zero-filled: PSNR 29.23  SSIM 0.6498  NMSE 0.0547
+fixed/best.pt on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 30.26  SSIM 0.6797  NMSE 0.0457
+zero-filled: PSNR 29.29  SSIM 0.6498  NMSE 0.0542
+fixed/best.pt on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 24.09  SSIM 0.5289  NMSE 0.1512
+zero-filled: PSNR 28.38  SSIM 0.7464  NMSE 0.0476
+fixed/best.pt on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 24.29  SSIM 0.5353  NMSE 0.1351
+zero-filled: PSNR 28.27  SSIM 0.7468  NMSE 0.0488
+fixed/best.pt on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.62  SSIM 0.5544  NMSE 0.0906
+zero-filled: PSNR 26.53  SSIM 0.5425  NMSE 0.0923
+fixed/best.pt on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 27.01  SSIM 0.5677  NMSE 0.0830
+zero-filled: PSNR 26.71  SSIM 0.5443  NMSE 0.0892
+fixed/best.pt on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 21.54  SSIM 0.4300  NMSE 0.2639
+zero-filled: PSNR 25.43  SSIM 0.6938  NMSE 0.0931
+fixed/best.pt on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 21.73  SSIM 0.4538  NMSE 0.2433
+zero-filled: PSNR 25.28  SSIM 0.6902  NMSE 0.0965
+baseline/best.pt on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.58  SSIM 0.6522  NMSE 0.0526
+zero-filled: PSNR 29.23  SSIM 0.6498  NMSE 0.0547
+baseline/best.pt on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 30.39  SSIM 0.6827  NMSE 0.0449
+zero-filled: PSNR 29.29  SSIM 0.6498  NMSE 0.0542
+baseline/best.pt on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 25.69  SSIM 0.6065  NMSE 0.0987
+zero-filled: PSNR 28.38  SSIM 0.7464  NMSE 0.0476
+baseline/best.pt on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 23.37  SSIM 0.4846  NMSE 0.1813
+zero-filled: PSNR 28.27  SSIM 0.7468  NMSE 0.0488
+baseline/best.pt on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.44  SSIM 0.5425  NMSE 0.0961
+zero-filled: PSNR 26.53  SSIM 0.5425  NMSE 0.0923
+baseline/best.pt on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 27.10  SSIM 0.5708  NMSE 0.0814
+zero-filled: PSNR 26.71  SSIM 0.5443  NMSE 0.0892
+baseline/best.pt on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 22.32  SSIM 0.4760  NMSE 0.2139
+zero-filled: PSNR 25.43  SSIM 0.6938  NMSE 0.0931
+baseline/best.pt on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 20.58  SSIM 0.4008  NMSE 0.3470
+zero-filled: PSNR 25.28  SSIM 0.6902  NMSE 0.0965
+marecon/best.pt on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.56  SSIM 0.6612  NMSE 0.0538
+zero-filled: PSNR 29.23  SSIM 0.6498  NMSE 0.0547
+marecon/best.pt on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 30.42  SSIM 0.6839  NMSE 0.0447
+zero-filled: PSNR 29.29  SSIM 0.6498  NMSE 0.0542
+marecon/best.pt on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 28.36  SSIM 0.7163  NMSE 0.0478
+zero-filled: PSNR 28.38  SSIM 0.7464  NMSE 0.0476
+marecon/best.pt on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 25.75  SSIM 0.6798  NMSE 0.0957
+zero-filled: PSNR 28.27  SSIM 0.7468  NMSE 0.0488
+marecon/best.pt on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.62  SSIM 0.5633  NMSE 0.0908
+zero-filled: PSNR 26.53  SSIM 0.5425  NMSE 0.0923
+marecon/best.pt on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 27.02  SSIM 0.5715  NMSE 0.0828
+zero-filled: PSNR 26.71  SSIM 0.5443  NMSE 0.0892
+marecon/best.pt on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 24.73  SSIM 0.6338  NMSE 0.1088
+zero-filled: PSNR 25.43  SSIM 0.6938  NMSE 0.0931
+marecon/best.pt on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 23.59  SSIM 0.6141  NMSE 0.1464
+zero-filled: PSNR 25.28  SSIM 0.6902  NMSE 0.0965
+== ALL DONE (04:40). Results: runs/*/results.csv

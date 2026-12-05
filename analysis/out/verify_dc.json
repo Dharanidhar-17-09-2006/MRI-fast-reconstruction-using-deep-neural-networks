@@ -1,0 +1,25 @@
+{
+ "with_dc": {
+  "slices": 808,
+  "measured_lines": 48076,
+  "max_log_change": 0.0,
+  "max_rel_err": 1.3604332544576807e-07
+ },
+ "q3_no_dc_change_median": {
+  "knee test|offset_equispaced|R4|baseline": 0.0367384311516669,
+  "knee test|offset_equispaced|R4|marecon": 0.03768384405979203,
+  "knee test|random|R8|baseline": 0.06902168861545219,
+  "knee test|random|R8|marecon": 0.08157895561357484,
+  "brain|offset_equispaced|R4|baseline": 0.3581267649130048,
+  "brain|offset_equispaced|R4|marecon": 0.15871565937274976,
+  "brain|random|R8|baseline": 0.5242062659051228,
+  "brain|random|R8|marecon": 0.398274424986105
+ },
+ "slide_example": {
+  "file": "file1000190.h5",
+  "slice": 18,
+  "measured_lines": 80,
+  "max_log_change": 0.0,
+  "max_rel_err": 2.7591707222811698e-08
+ }
+}

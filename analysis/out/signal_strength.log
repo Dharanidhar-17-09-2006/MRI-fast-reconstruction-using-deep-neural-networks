@@ -1,0 +1,23 @@
+knee_train: 25/275 scans
+knee_train: 50/275 scans
+knee_train: 75/275 scans
+knee_train: 100/275 scans
+knee_train: 125/275 scans
+knee_train: 150/275 scans
+knee_train: 175/275 scans
+knee_train: 200/275 scans
+knee_train: 225/275 scans
+knee_train: 250/275 scans
+knee_train: 275/275 scans
+brain: 25/86 scans
+brain: 50/86 scans
+brain: 75/86 scans
+brain: 86/86 scans
+Median over scans (k-space values are in the units of the compact files)
+set          scans     rms_all  rms_centre        peak
+knee_train     275   5.557e-05   2.576e-04   3.305e-04
+knee_ref40      40   7.460e-05   3.557e-04   4.757e-04
+brain           86   1.714e-05   8.198e-05   9.400e-05
+knee_train / brain:  all k-space 3.24x   central 4% 3.14x   image peak 3.52x
+knee_ref40 / brain:  all k-space 4.35x   central 4% 4.34x   image peak 5.06x
+normalisation: r_ref = 3.5569e-04; brain median r_scan = 8.198e-05; brain median s = 4.34 (range 1.06 to 17.95); knee-train s range 0.29 to 4.77

@@ -1,0 +1,6 @@
+run         loss                     lr batch epochs val scans    PSNR      ZF    gain    SSIM ZF SSIM
+learn_check k-space L1 (paper)    0.001     4      2        20   28.77   28.77   -0.00   0.630   0.630
+lr01_bs4    k-space L1             0.01     4      1        20   28.77   28.77   +0.00   0.630   0.630
+lr01_bs1    k-space L1             0.01     1      1        20   28.77   28.77   -0.00   0.630   0.630
+mse         k-space MSE           0.001     4      1        20   29.18   28.77   +0.41   0.635   0.630
+l1img       image L1 (used)       0.001     4      1        20   29.55   28.77   +0.78   0.658   0.630

@@ -1,0 +1,41 @@
+{
+ "args": {
+  "data_root": "data_sample_compact",
+  "out": "runs_smoke/mask_resnet",
+  "model": "mask_resnet",
+  "train_mask": "offset_equispaced",
+  "val_mask": null,
+  "mask_seed": "index",
+  "accel": 4,
+  "center_fraction": 0.08,
+  "epochs": 2,
+  "batch_size": 1,
+  "lr": 0.001,
+  "lr_step": 40,
+  "lr_gamma": 0.1,
+  "weight_decay": 0.0,
+  "chans": 32,
+  "pools": 4,
+  "train_volumes": 0,
+  "val_volumes": 0,
+  "val_slices": 60,
+  "num_workers": 2,
+  "amp": false,
+  "seed": 42,
+  "max_hours": 0,
+  "log_every": 1000
+ },
+ "train": [
+  "file1001007.h5",
+  "file1002208.h5",
+  "file1002234.h5"
+ ],
+ "val": [
+  "file1001566.h5",
+  "file1002067.h5"
+ ],
+ "test": [
+  "file1000593.h5",
+  "file1001077.h5"
+ ]
+}

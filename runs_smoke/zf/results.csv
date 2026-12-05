@@ -1,0 +1,2 @@
+model,set,mask,accel,scans,slices,psnr,ssim,nmse,zf_psnr,zf_ssim,zf_nmse
+zero_filled,brain,offset_equispaced,4,4,64,,,,27.815938112829645,0.7369934412108967,0.05807385593652725

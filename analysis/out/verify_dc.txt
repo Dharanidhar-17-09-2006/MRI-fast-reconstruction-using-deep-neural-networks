@@ -1,0 +1,20 @@
+Data consistency check, retrained models (norm scan + DC), batch 1, float32
+knee test offset_equispaced R=4 baseline_nd 140 slices, 11200 measured lines | (a) max log-domain change with DC: 0.0e+00 | (b) max error vs scanner / max|k|: 1.4e-07
+knee test offset_equispaced R=4 marecon_nd  140 slices, 11200 measured lines | (a) max log-domain change with DC: 0.0e+00 | (b) max error vs scanner / max|k|: 1.4e-07
+knee test offset_equispaced R=4 baseline    140 slices, 11200 measured lines | (c) Q3 model, no DC: measured lines changed by 3.7% (median slice; range 1.5% to 53.5%)
+knee test offset_equispaced R=4 marecon     140 slices, 11200 measured lines | (c) Q3 model, no DC: measured lines changed by 3.8% (median slice; range 1.5% to 61.7%)
+knee test random            R=8 baseline_nd 140 slices, 5460 measured lines | (a) max log-domain change with DC: 0.0e+00 | (b) max error vs scanner / max|k|: 1.4e-07
+knee test random            R=8 marecon_nd  140 slices, 5460 measured lines | (a) max log-domain change with DC: 0.0e+00 | (b) max error vs scanner / max|k|: 1.4e-07
+knee test random            R=8 baseline    140 slices, 5460 measured lines | (c) Q3 model, no DC: measured lines changed by 6.9% (median slice; range 1.1% to 80.3%)
+knee test random            R=8 marecon     140 slices, 5460 measured lines | (c) Q3 model, no DC: measured lines changed by 8.2% (median slice; range 1.9% to 123.6%)
+brain     offset_equispaced R=4 baseline_nd 62 slices, 4960 measured lines | (a) max log-domain change with DC: 0.0e+00 | (b) max error vs scanner / max|k|: 9.7e-08
+brain     offset_equispaced R=4 marecon_nd  62 slices, 4960 measured lines | (a) max log-domain change with DC: 0.0e+00 | (b) max error vs scanner / max|k|: 9.7e-08
+brain     offset_equispaced R=4 baseline    62 slices, 4960 measured lines | (c) Q3 model, no DC: measured lines changed by 35.8% (median slice; range 21.8% to 60.0%)
+brain     offset_equispaced R=4 marecon     62 slices, 4960 measured lines | (c) Q3 model, no DC: measured lines changed by 15.9% (median slice; range 8.9% to 47.1%)
+brain     random            R=8 baseline_nd 62 slices, 2418 measured lines | (a) max log-domain change with DC: 0.0e+00 | (b) max error vs scanner / max|k|: 9.7e-08
+brain     random            R=8 marecon_nd  62 slices, 2418 measured lines | (a) max log-domain change with DC: 0.0e+00 | (b) max error vs scanner / max|k|: 9.7e-08
+brain     random            R=8 baseline    62 slices, 2418 measured lines | (c) Q3 model, no DC: measured lines changed by 52.4% (median slice; range 25.2% to 111.8%)
+brain     random            R=8 marecon     62 slices, 2418 measured lines | (c) Q3 model, no DC: measured lines changed by 39.8% (median slice; range 14.8% to 126.9%)
+
+Slide example (file1000190.h5, slice 18, equispaced R=4, retrained MA-RECON): 80 measured lines; (a) max log-domain change with DC 0.0e+00; (b) max error vs scanner / max|k| 2.8e-08
+Same slice, original Q3 MA-RECON without DC (authors' setting): measured lines changed by 2.1%

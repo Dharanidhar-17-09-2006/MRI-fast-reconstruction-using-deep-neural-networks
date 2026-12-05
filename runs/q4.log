@@ -1,0 +1,145 @@
+fixed/best.pt+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 25.01  SSIM 0.5696  NMSE 0.1191
+fixed/best.pt+norm_scan on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 28.53  SSIM 0.7188  NMSE 0.0461
+fixed/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 28.61  SSIM 0.7372  NMSE 0.0455
+baseline/best.pt+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 26.54  SSIM 0.6514  NMSE 0.0796
+baseline/best.pt+norm_scan on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 28.93  SSIM 0.7426  NMSE 0.0424
+baseline/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 28.95  SSIM 0.7564  NMSE 0.0424
+marecon/best.pt+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 28.88  SSIM 0.7503  NMSE 0.0426
+marecon/best.pt+norm_scan on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 28.96  SSIM 0.7360  NMSE 0.0422
+marecon/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=4
+model:       PSNR 29.07  SSIM 0.7562  NMSE 0.0412
+fixed/best.pt+dc on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 24.94  SSIM 0.5662  NMSE 0.1134
+fixed/best.pt+norm_scan on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 28.28  SSIM 0.7231  NMSE 0.0486
+fixed/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 28.35  SSIM 0.7323  NMSE 0.0479
+baseline/best.pt+dc on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 24.39  SSIM 0.5335  NMSE 0.1362
+baseline/best.pt+norm_scan on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 28.43  SSIM 0.7215  NMSE 0.0470
+baseline/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 28.56  SSIM 0.7383  NMSE 0.0458
+marecon/best.pt+dc on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 27.69  SSIM 0.7340  NMSE 0.0566
+marecon/best.pt+norm_scan on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 28.32  SSIM 0.7091  NMSE 0.0484
+marecon/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask random, R=4
+model:       PSNR 28.65  SSIM 0.7412  NMSE 0.0451
+fixed/best.pt+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 21.97  SSIM 0.4527  NMSE 0.2363
+fixed/best.pt+norm_scan on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 25.36  SSIM 0.6560  NMSE 0.0944
+fixed/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 25.39  SSIM 0.6662  NMSE 0.0940
+baseline/best.pt+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 22.76  SSIM 0.4996  NMSE 0.1904
+baseline/best.pt+norm_scan on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 25.52  SSIM 0.6741  NMSE 0.0911
+baseline/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 25.53  SSIM 0.6834  NMSE 0.0911
+marecon/best.pt+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 25.13  SSIM 0.6764  NMSE 0.0987
+marecon/best.pt+norm_scan on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 25.44  SSIM 0.6582  NMSE 0.0927
+marecon/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask offset_equispaced, R=8
+model:       PSNR 25.53  SSIM 0.6763  NMSE 0.0910
+fixed/best.pt+dc on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 22.17  SSIM 0.4771  NMSE 0.2168
+fixed/best.pt+norm_scan on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 25.23  SSIM 0.6595  NMSE 0.0974
+fixed/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 25.25  SSIM 0.6670  NMSE 0.0971
+baseline/best.pt+dc on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 21.08  SSIM 0.4236  NMSE 0.3021
+baseline/best.pt+norm_scan on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 25.23  SSIM 0.6520  NMSE 0.0971
+baseline/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 25.28  SSIM 0.6609  NMSE 0.0963
+marecon/best.pt+dc on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 24.55  SSIM 0.6643  NMSE 0.1133
+marecon/best.pt+norm_scan on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 25.18  SSIM 0.6467  NMSE 0.0983
+marecon/best.pt+norm_scan+dc on brain (86 scans, 1366 slices), mask random, R=8
+model:       PSNR 25.31  SSIM 0.6704  NMSE 0.0956
+fixed/best.pt+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 30.04  SSIM 0.6615  NMSE 0.0488
+fixed/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 29.84  SSIM 0.6679  NMSE 0.0491
+fixed/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 29.73  SSIM 0.6545  NMSE 0.0507
+baseline/best.pt+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 30.15  SSIM 0.6641  NMSE 0.0481
+baseline/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 29.97  SSIM 0.6711  NMSE 0.0483
+baseline/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 29.84  SSIM 0.6574  NMSE 0.0501
+marecon/best.pt+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 30.18  SSIM 0.6645  NMSE 0.0480
+marecon/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 30.33  SSIM 0.6810  NMSE 0.0464
+marecon/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=4
+model:       PSNR 30.13  SSIM 0.6615  NMSE 0.0488
+fixed/best.pt+dc on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.53  SSIM 0.6490  NMSE 0.0530
+fixed/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.40  SSIM 0.6514  NMSE 0.0522
+fixed/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.37  SSIM 0.6449  NMSE 0.0532
+baseline/best.pt+dc on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.58  SSIM 0.6464  NMSE 0.0532
+baseline/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.38  SSIM 0.6480  NMSE 0.0520
+baseline/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.39  SSIM 0.6441  NMSE 0.0529
+marecon/best.pt+dc on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.67  SSIM 0.6517  NMSE 0.0522
+marecon/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.60  SSIM 0.6573  NMSE 0.0519
+marecon/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask random, R=4
+model:       PSNR 29.64  SSIM 0.6479  NMSE 0.0524
+fixed/best.pt+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 26.88  SSIM 0.5480  NMSE 0.0863
+fixed/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 26.92  SSIM 0.5588  NMSE 0.0848
+fixed/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 26.84  SSIM 0.5434  NMSE 0.0869
+baseline/best.pt+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 26.96  SSIM 0.5510  NMSE 0.0851
+baseline/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 27.01  SSIM 0.5624  NMSE 0.0836
+baseline/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 26.93  SSIM 0.5477  NMSE 0.0857
+marecon/best.pt+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 26.87  SSIM 0.5445  NMSE 0.0870
+marecon/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 26.94  SSIM 0.5657  NMSE 0.0848
+marecon/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask offset_equispaced, R=8
+model:       PSNR 26.85  SSIM 0.5423  NMSE 0.0872
+fixed/best.pt+dc on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.58  SSIM 0.5418  NMSE 0.0922
+fixed/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.68  SSIM 0.5520  NMSE 0.0887
+fixed/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.63  SSIM 0.5411  NMSE 0.0905
+baseline/best.pt+dc on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.48  SSIM 0.5382  NMSE 0.0952
+baseline/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.68  SSIM 0.5481  NMSE 0.0888
+baseline/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.65  SSIM 0.5420  NMSE 0.0901
+marecon/best.pt+dc on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.58  SSIM 0.5398  NMSE 0.0923
+marecon/best.pt+norm_scan on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.65  SSIM 0.5587  NMSE 0.0896
+marecon/best.pt+norm_scan+dc on knee_test (58 scans, 2054 slices), mask random, R=8
+model:       PSNR 26.58  SSIM 0.5381  NMSE 0.0916
+== Q4 DONE (06:05). Results: runs/*/results_q4.csv

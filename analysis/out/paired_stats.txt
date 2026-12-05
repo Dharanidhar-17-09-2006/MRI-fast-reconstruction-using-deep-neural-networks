@@ -1,0 +1,9 @@
+MA-RECON minus Baseline, PSNR per scan: mean +- SE (share of scans MA-RECON wins), paired t-test p
+Brain equispaced R4 n=86  | original: +2.67 +- 0.24 dB (86%), p=3e-18        | retrained: -0.04 +- 0.01 dB (28%), p=0.003
+Brain equispaced R8 n=86  | original: +2.41 +- 0.21 dB (86%), p=2e-18        | retrained: +0.03 +- 0.01 dB (71%), p=0.0001
+Brain random     R4 n=86  | original: +2.39 +- 0.20 dB (85%), p=8e-20        | retrained: -0.04 +- 0.01 dB (27%), p=1e-05
+Brain random     R8 n=86  | original: +3.02 +- 0.23 dB (97%), p=7e-22        | retrained: +0.01 +- 0.01 dB (57%), p=0.05
+Knee  equispaced R4 n=58  | original: +0.04 +- 0.01 dB (69%), p=1e-06        | retrained: +0.08 +- 0.01 dB (97%), p=3e-15
+Knee  equispaced R8 n=58  | original: -0.08 +- 0.01 dB (12%), p=4e-13        | retrained: +0.14 +- 0.01 dB (97%), p=2e-20
+Knee  random     R4 n=58  | original: -0.03 +- 0.03 dB (43%), p=0.3          | retrained: +0.02 +- 0.01 dB (72%), p=0.0002
+Knee  random     R8 n=58  | original: +0.18 +- 0.05 dB (48%), p=0.0001       | retrained: +0.09 +- 0.01 dB (86%), p=3e-13
