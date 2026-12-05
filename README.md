@@ -4,14 +4,11 @@
 
 **Course:** AI31203 — Signal Processing Foundations for AI and ML
 **Institution:** IIT Kharagpur
-**Project:** Mini-project / paper reproduction and empirical analysis
-**Repository:** <https://github.com/Dharanidhar-17-09-2006/MRI-fast-reconstruction-using-deep-neural-networks>
+**Project:** Mini-project: paper reproduction and empirical analysis
 
-This project reproduces and stress-tests **MA-RECON**, a mask-aware deep-learning method for accelerated MRI k-space interpolation. We compare it with U-Net baselines and zero-filled reconstruction, then investigate why knee-trained models struggle on unseen brain MRI data.
+This project reproduces and stress-tests **MA-RECON**, a mask-aware deep-learning method for accelerated MRI k-space interpolation. We compare it with U-Net baselines and zero-filled reconstruction, then investigate why knee-trained models struggle on unseen brain MRI data, and test two signal-processing fixes: scan-level signal-strength normalisation and data consistency.
 
-> **Scope:** We simulate undersampling from existing fully sampled MRI data. We did not control an MRI scanner or acquire new scans.
-
-> **What changed in this version:** reproducibility scripts for every number in the presentation (`analysis/`), the revised presentation (`presentation/`), corrected statements in this README (residual Baseline, signal-strength table, data-consistency details). See [CHANGES.md](CHANGES.md).
+> **Scope:** We simulate undersampling from existing fully sampled fastMRI data. We did not control an MRI scanner or acquire new scans.
 
 ## Overview
 
@@ -26,11 +23,11 @@ MA-RECON supplies the undersampling mask as an additional input channel to a U-N
 3. Include zero-filled reconstruction as a no-network reference.
 4. Investigate the cross-anatomy performance gap.
 5. Test scan-level signal-strength normalisation and data consistency.
-6. Retrain Baseline and MA-RECON with both modifications incorporated.
+6. Retrain Baseline and MA-RECON with both modifications built in.
 
 ## Background: k-space and undersampling
 
-Let $x$ be the fully sampled image, $\mathcal{F}$ the two-dimensional Fourier transform, $k = \mathcal{F}(x)$ the fully sampled k-space, and $M$ a binary sampling mask.
+Let $x$ be the fully sampled image, $\mathcal{F}$ the orthonormal two-dimensional Fourier transform, $k = \mathcal{F}(x)$ the fully sampled k-space, and $M$ a binary sampling mask. Then $x = \mathcal{F}^{-1}(k)$.
 
 The simulated undersampling operation is:
 
@@ -38,7 +35,7 @@ $$
 k_{us} = M \odot k
 $$
 
-Here, $M = 1$ denotes a measured location and $M = 0$ a missing location. The operator $\odot$ is element-wise multiplication.
+Here $M = 1$ denotes a measured location and $M = 0$ a missing location. The operator $\odot$ is element-wise multiplication.
 
 Zero-filled reconstruction sets missing k-space locations to zero, applies the inverse Fourier transform, and takes the magnitude:
 
@@ -46,7 +43,9 @@ $$
 x_{ZF} = \left| \mathcal{F}^{-1}\left(M \odot k\right) \right|
 $$
 
-The project evaluates acceleration factors $R = 4$ and $R = 8$.
+Because a product in k-space is a convolution in the image domain, $x_{ZF} \propto \mathcal{F}^{-1}(M) \circledast x$. Regular line gaps therefore create shifted ghost copies (aliasing), and missing outer lines create blur.
+
+The project evaluates acceleration factors $R = 4$ and $R = 8$. Acceleration is $R = N / N_{\text{measured}}$. For $R = 4$ the mask keeps an 8% fully sampled centre (26 of 320 columns); for $R = 8$ it keeps a 4% centre (13 of 320 columns).
 
 ## Reconstruction approaches
 
@@ -55,25 +54,25 @@ Zero-filled reconstruction is **not a neural network**; it is the no-network ref
 | Approach | Input / information | Description |
 |---|---|---|
 | **Zero-filled (ZF)** | Undersampled k-space and mask | Sets missing k-space values to zero, then applies inverse FFT. |
-| **Fixed** | Real and imaginary k-space channels | Residual U-Net trained using one fixed equispaced sampling mask. |
-| **Baseline** | Real and imaginary k-space channels | Residual U-Net trained using equispaced masks with changing random offsets. No mask channel is supplied. |
-| **MA-RECON** | Real, imaginary, and mask channels | Residual U-Net that receives the sampling mask as a third input channel. |
+| **Fixed** | Real and imaginary k-space channels | U-Net trained using one fixed equispaced sampling mask. |
+| **Baseline** | Real and imaginary k-space channels | U-Net trained using equispaced masks with random offsets. No mask channel is supplied. |
+| **MA-RECON** | Real, imaginary, and mask channels | U-Net receives the sampling mask as a third input channel and predicts a residual correction. |
 
-Complex k-space is represented using separate real and imaginary channels, each log-scaled element-wise ($10^5 \cdot \log(1 + k)$, `marecon/data.py: to_log`).
+Complex k-space is represented as two real channels, real and imaginary parts, with a signed log transform applied before the network.
 
-All three networks are **residual**, exactly as in the authors' code: the U-Net output is added to its input (`marecon/pd_recon_models.py`, lines 181 and 254). Fixed and Baseline use the same network (`KspaceResUnet`):
+The Baseline predicts k-space from two channels:
 
 $$
-\hat{k} = k_{us} + f_\theta\left(\mathrm{Re}(k_{us}),\ \mathrm{Im}(k_{us})\right)
+\hat{k} = f_\theta\left(\mathrm{Re}(k_{us}),\ \mathrm{Im}(k_{us})\right)
 $$
 
-MA-RECON (`KspaceMaskResUnet`) receives the additional mask channel:
+MA-RECON receives the additional mask channel and uses residual learning:
 
 $$
 \hat{k} = k_{us} + f_\theta\left(\mathrm{Re}(k_{us}),\ \mathrm{Im}(k_{us}),\ M\right)
 $$
 
-The networks predict a correction in (log-scaled) k-space, not the final magnitude MRI image. (An earlier version of this README wrote the Baseline as non-residual; that was wrong.)
+The final image is $\hat{x} = |\mathcal{F}^{-1}(\hat{k})|$, and quality is judged on this magnitude image.
 
 ### Data consistency
 
@@ -88,66 +87,68 @@ where $k_{pred}$ is the network's predicted k-space.
 - At measured locations ($M = 1$), retain the original measured values.
 - At missing locations ($M = 0$), use the network predictions.
 
-Providing the mask as an MA-RECON input channel does not itself enforce data consistency.
+Providing the mask as an MA-RECON input channel does not itself enforce data consistency. The authors' released code has the DC call commented out (`pd_recon_models.py:178`).
 
-In the authors' code (checked by `analysis/check_against_pd_recon.py`): the data-consistency call is commented out in `KspaceResUnet` (`marecon/pd_recon_models.py:178`), there is no data-consistency call in `KspaceMaskResUnet`, and `DataConsist` is not defined in that file. So the original Fixed, Baseline and MA-RECON networks all run without data consistency. Our pipeline adds it (`--dc`).
+### Parseval's theorem
+
+Because $\mathcal{F}$ is orthonormal, $\|\hat{x} - x\|_2^2 = \|\hat{k} - k\|_2^2$. A squared error costs the same in k-space and in the image domain. This is why a k-space MSE loss optimises PSNR directly, while a k-space L1 loss does not (see the loss comparison below).
 
 ## Sampling masks
 
 The experiments use:
 
 - **Fixed equispaced mask:** one fixed equispaced pattern, used to train Fixed.
-- **Equispaced mask with changing offset:** varying offsets, used to train Baseline and MA-RECON.
-- **Random mask:** used as an evaluation sampling pattern.
+- **Equispaced mask with random offset:** varying offsets per slice, used to train Baseline and MA-RECON, and tested.
+- **Random mask:** used as an unseen evaluation pattern only.
 
-Masks are one-dimensional along the column (phase-encode) direction. The reported mask settings use an 8% fully sampled centre for $R = 4$ and a 4% centre for $R = 8$. Our `make_mask` (`marecon/data.py`) gives exactly the authors' masks: 48,000 masks compared (4 k-space widths × 3 mask types × 2 accelerations × 2,000 seeds), all identical (`analysis/check_against_pd_recon.py`).
+Masks are one-dimensional along the column (phase-encode) direction. All masks keep a fully sampled centre. The mask generator is `make_mask` in `marecon/data.py`, which follows the authors' rules.
+
+Mask point-spread functions: the equispaced mask has coherent side lobes (largest 0.48 to 0.52, at about ±57 to ±59 pixels), which produce ghosts; the random mask has noise-like side lobes (at most 0.23). Zero-filled PSNR is almost the same for all three masks (31.0 to 31.3 dB on the example slice), so the mask changes the *structure* of the error, not its size. Networks trained on equispaced masks learn to undo coherent ghosts: on knee at R = 4 they gain +1.0 to +1.1 dB over zero-filling with equispaced test masks, but only +0.3 to +0.4 dB with random masks.
 
 ## Project pipeline
 
-1. Start with fully sampled MRI data.
-2. Prepare the image and corresponding fully sampled k-space (inverse FFT, centre-crop to 320 × 320, brain only: combine coils by geometric mean, FFT back; `cloud_make_compact.py`).
-3. Generate an undersampling mask.
-4. Apply the mask to simulate accelerated acquisition.
-5. Compute the zero-filled reference.
-6. Feed undersampled k-space to the selected U-Net approach.
-7. In the modified experiments, the order inside `marecon/metrics.py: reconstruct` is:
-   **× s (scan-level normalisation) → network → ÷ s (undo) → data consistency**.
-   Data consistency is applied in the log-scaled representation; because the log is element-wise, the measured values are kept exactly.
-8. Apply inverse FFT and magnitude conversion.
-9. Evaluate using PSNR and SSIM.
+1. Start with fully sampled fastMRI data (knee: single-coil; brain: multi-coil).
+2. Inverse FFT to the image, orthonormal and centred; centre-crop knee to 320 × 320.
+3. Brain only: combine coils into one image by a geometric mean, as in the paper.
+4. Forward FFT back to k-space and store as compact complex64 files.
+5. Generate an undersampling mask.
+6. Apply the mask: $k_{us} = M \odot k$.
+7. Compute the zero-filled reference.
+8. Feed undersampled k-space to the selected U-Net approach.
+9. In the modified experiments, apply scan-level signal-strength normalisation before the network and undo it after; apply data consistency.
+10. Apply inverse FFT and magnitude conversion.
+11. Evaluate using PSNR and SSIM.
 
-These are simulated undersampling experiments using existing fully sampled data, not measurements collected by a scanner during this project.
+These are simulated undersampling experiments on existing fully sampled data, not scanner measurements collected by this project.
 
 ## Dataset and experimental setup
 
-The project uses the **fastMRI** dataset.
+The project uses the **fastMRI** dataset (NYU fastMRI Initiative).
 
 | Split | Data | Use |
 |---|---|---|
 | Knee training | 275 single-coil scans (9,770 slices) | Training |
-| Knee validation | 40 scans | Checkpoint selection |
-| Knee test | 58 scans (2,054 slices) | Evaluation |
-| Brain test | 86 scans (1,366 slices) | Unseen-anatomy evaluation |
-
-Brain data is not used for training. The brain test data comes from multi-coil MRI and is coil-combined by geometric mean, as in the paper (`cloud_make_compact.py`).
+| Knee validation | 40 scans | Checkpoint selection (best validation PSNR) |
+| Knee test | 58 scans (2,054 slices) | Evaluation (held out) |
+| Brain test | 86 multi-coil scans (1,366 slices), coils combined | Unseen-anatomy evaluation, never used for training |
 
 ### Training configuration
 
-- Architecture: the authors' U-Net-based reconstruction models (`marecon/pd_recon_models.py` is the authors' file, unchanged apart from a two-line header; checked line by line by `analysis/check_against_pd_recon.py`).
-- Optimiser: RMSprop.
-- Learning rate: $10^{-3}$, reduced by a factor of 10 after epoch 8.
-- Epochs: 10.
-- Batch size: 4.
-- Precision: mixed precision.
-- Hardware: NVIDIA RTX 3050 Laptop GPU; 62–91 minutes per model (sum of `epoch_min` in `runs/*/history.csv`).
-- Checkpoint selection: best validation PSNR.
+- Architecture: the authors' k-space residual U-Net (`fastMRI` U-Net), unchanged. Model names in code: `resnet` (Baseline, Fixed) and `mask_resnet` (MA-RECON).
+- Loss: L1 on the magnitude image.
+- Optimiser: RMSprop, learning rate $10^{-3}$, reduced by a factor of 10 after epoch 8.
+- Epochs: 10. Batch size: 4. Precision: mixed (AMP).
+- Hardware: NVIDIA RTX 3050 Laptop GPU (4 GB), about 65 minutes per model.
+- Checkpoint selection: best validation PSNR on 40 validation scans.
+
+Run commands and flags are in `run_experiments.sh`, `run_q4.sh` and `run_q4_train.sh`.
 
 ### Evaluation metrics
 
-- **PSNR (dB):** peak signal-to-noise ratio; higher is better.
+- **PSNR (dB):** peak signal-to-noise ratio of the magnitude image; higher is better.
 - **SSIM:** structural similarity; higher is better.
 
-Metrics are computed per scan and then averaged over scans.
+Metrics are computed per scan and then averaged over scans (fastMRI style). Zero-filled PSNR is reported for every test, which the paper does not do.
 
 ### Deviations from the original paper
 
@@ -157,82 +158,188 @@ This is a resource-constrained reproduction, not an exact replication.
 |---|---|---|
 | Training data | 973 knee scans (34,742 slices) | 275 scans (9,770 slices) |
 | Training duration | 200 epochs | 10 epochs |
-| Hardware | Two NVIDIA A100 GPUs | RTX 3050 Laptop GPU |
+| Hardware | Two NVIDIA A100 GPUs, about 48 h per model | RTX 3050 Laptop GPU, about 65 min per model |
 | Loss | L1 on log-k-space | L1 on magnitude image |
-| Learning rate | 0.01, reduced after epoch 40 | 0.001, reduced after epoch 8 |
+| Optimiser | RMSprop, lr 0.01, reduced after epoch 40 | RMSprop, lr 0.001, reduced after epoch 8, batch 4 |
+| Brain test | 1,000-slice brain evaluation | 1,366 slices from 86 scans |
 
-The original paper's k-space loss collapsed to copying the input under our limited training budget, so image-domain L1 was used. In short (1–2 epoch) runs on 20 validation scans, all three k-space L1 settings ended within 0.01 dB of zero-filling (28.77 dB), k-space MSE gained +0.41 dB and image L1 +0.78 dB (`analysis/loss_smoke_table.py`, from `runs_smoke/`). Absolute metric values should therefore not be expected to match the paper exactly.
-
-## Our analysis and modifications
-
-### 1. Zero-filled reference
-
-The original paper does not report zero-filled values in the comparisons used here. We include zero-filled reconstruction as a no-network reference. In the original Q3 brain evaluation, none of the three neural models beats zero-filled reconstruction.
-
-### 2. Scan-level signal-strength normalisation
-
-Brain k-space is about **3× weaker** than the knee training data. Medians over all scans (`analysis/signal_strength.py`, values in the units of the compact files):
-
-| Measure (median over scans) | Knee training (275 scans) | Brain (86 scans) | Knee ÷ brain |
-|---|---|---|---|
-| RMS of all k-space | $5.56 \times 10^{-5}$ | $1.71 \times 10^{-5}$ | 3.2× |
-| RMS of the central 4% of columns | $2.58 \times 10^{-4}$ | $8.20 \times 10^{-5}$ | 3.1× |
-| Image peak | $3.31 \times 10^{-4}$ | $9.40 \times 10^{-5}$ | 3.5× |
-
-(An earlier version of this README and of `RESULTS.md` gave $3.5 \times 10^{-5}$ vs $1.7 \times 10^{-5}$ for the RMS, from a sample of 25 scans per set; the table above uses every scan.)
-
-We estimate a scan-level scale factor from the always-sampled central 4% of k-space columns, using only measured data: $r_{scan}$ is the median over the scan's slices of the RMS of those columns, $r_{ref} = 3.56 \times 10^{-4}$ is the median over 40 knee training scans, and $s = r_{ref} / r_{scan}$. The input is multiplied by $s$ before the network and the output divided by $s$ after it. For brain the median $s$ is 4.3 (range 1.1–18); knee training scans vary too ($s$ = 0.29–4.8). Note that the 40 reference scans are brighter than the median knee training scan, so $r_{ref}$ is not the knee-training median.
-
-### 3. Data consistency
-
-Without data consistency, the network can modify k-space locations that were already measured. We apply data consistency so measured values are retained and network predictions are used at missing locations. `analysis/verify_dc.py` checks this on 4 knee test and 4 brain scans (equispaced R = 4 and random R = 8):
-
-- With data consistency (retrained models), every measured value equals the scanner's value to float32 round-off: the change in the network's log-scaled representation is exactly 0, and the largest error of the complex k-space is at most $1.4 \times 10^{-7}$ of the slice's largest $|k|$ (404 slices per model).
-- Without data consistency (the original Q3 models, as in the authors' code), the networks change the measured lines by 4–8% on knee and 16–52% on brain (median slice).
-
-### 4. Retraining with both modifications
-
-We first evaluated original checkpoints with the fixes applied at test time. We then retrained Baseline and MA-RECON with both normalisation and data consistency incorporated into the pipeline. This distinguishes applying fixes to existing checkpoints from training models under the modified pipeline.
-
-### 5. Scale test
-
-A scale test (`python -m marecon.scale_check`) used 12 knee test slices from 6 scans. Input k-space was multiplied by $s$ = 0.2, 0.4 and 2.5, and the change in each model's predicted correction was measured. The Baseline's correction changed by only 0.2–0.4%, while MA-RECON's changed by 68–188%, close to the 60–150% of exact proportional scaling (`analysis/out/scale_check.txt`). This supports the interpretation that InstanceNorm makes the Baseline's correction insensitive to input scale, while MA-RECON's correction follows the signal. It is a small diagnostic experiment, not a large-sample result.
+The paper's k-space L1 loss did not train: the validation gain over zero-filling was 0.00 dB (the network copied its input). Image-domain L1 gave +0.78 dB in a 1 to 2 epoch check. Absolute metric values should not be expected to match the paper exactly.
 
 ## Results
 
-All values below are recomputed from the per-scan CSVs in `runs/` by `analysis/results_tables.py` and `analysis/paired_stats.py`; the full tables are in [RESULTS.md](RESULTS.md) and `analysis/out/`.
+All values below come from the per-scan CSVs in `runs/`. `analysis/results_tables.py` and `analysis/paired_stats.py` recompute them without the data; full tables are in `RESULTS.md` and `analysis/out/`. Model checkpoints (`*.pt`) are not in the repository.
 
-### Original Q3 reproduction
+### Q3: original reproduction
 
-- On knee, Fixed, Baseline, and MA-RECON are within 0.2 dB of each other in every setting.
-- On unseen brain data, MA-RECON beats Baseline by approximately **2.4–3.0 dB PSNR** across the four evaluated settings.
-- However, zero-filled reconstruction is better than all three original neural models on brain (Fixed and Baseline lose 2.7–4.9 dB to it, MA-RECON 0.0–2.5 dB).
+PSNR (dB, higher is better). Bold = best in the row.
 
-Thus, MA-RECON's relative advantage over Baseline does not mean that the original MA-RECON reconstruction beats the no-network reference on brain.
+| Test set | Mask | R | ZF | Fixed | Baseline | MA-RECON |
+|---|---|---|---|---|---|---|
+| Knee | random | 4 | 29.23 | **29.63** | 29.58 | 29.56 |
+| Knee | equispaced | 4 | 29.29 | 30.26 | 30.39 | **30.42** |
+| Knee | random | 8 | 26.53 | **26.62** | 26.44 | **26.62** |
+| Knee | equispaced | 8 | 26.71 | 27.01 | **27.10** | 27.02 |
+| Brain | equispaced | 4 | **28.38** | 24.09 | 25.69 | 28.36 |
+| Brain | random | 4 | **28.27** | 24.29 | 23.37 | 25.75 |
+| Brain | equispaced | 8 | **25.43** | 21.54 | 22.32 | 24.73 |
+| Brain | random | 8 | **25.28** | 21.73 | 20.58 | 23.59 |
 
-### After test-time fixes
+SSIM (higher is better):
 
-Signal-strength normalisation produces the largest improvement for the original Baseline on brain (+3.2 to +5.1 dB). Data consistency alone helps less (+0.4 to +1.9 dB across all models). Applying both fixes at test time substantially reduces the brain performance gap between MA-RECON and Baseline (mean over the four brain settings, PSNR minus zero-filling: Baseline −3.86 → +0.24 dB, MA-RECON −1.23 → +0.30 dB). These test-time changes can slightly reduce knee performance (by up to 0.55 dB) because the original models were trained without them.
+| Test set | Mask | R | ZF | Fixed | Baseline | MA-RECON |
+|---|---|---|---|---|---|---|
+| Knee | random | 4 | 0.650 | 0.660 | 0.652 | **0.661** |
+| Knee | equispaced | 4 | 0.650 | 0.680 | 0.683 | **0.684** |
+| Knee | random | 8 | 0.543 | 0.554 | 0.543 | **0.563** |
+| Knee | equispaced | 8 | 0.544 | 0.568 | **0.571** | **0.571** |
+| Brain | equispaced | 4 | **0.746** | 0.529 | 0.607 | 0.716 |
+| Brain | random | 4 | **0.747** | 0.535 | 0.485 | 0.680 |
+| Brain | equispaced | 8 | **0.694** | 0.430 | 0.476 | 0.634 |
+| Brain | random | 8 | **0.690** | 0.454 | 0.401 | 0.614 |
 
-### After retraining with both fixes
+Findings:
 
-- Both retrained models beat zero-filled reconstruction in PSNR in all four brain settings (+0.17 to +0.59 dB).
-- MA-RECON and Baseline are within approximately **0.04 dB** on brain.
-- MA-RECON retains a small advantage on knee, approximately **0.02–0.14 dB** in the reported comparisons.
-- Brain SSIM remains at or slightly below zero-filled in several settings.
+1. **Knee: the three models are close.** At R = 4 all beat zero-filling by 0.3 to 1.1 dB. MA-RECON and Baseline are within 0.2 dB of each other in every knee setting (the paper reports a 0.15 dB gap). With one training run, that difference is not meaningful. Our knee numbers are 0.5 to 0.9 dB below the paper's.
+2. **Brain: the paper's trend reproduces.** MA-RECON beats Baseline by **2.4 to 3.0 dB** in all four brain settings. The paper's gap at R = 4 is 6.6 dB; ours is 2.7 dB. Our Baseline on brain with a random mask at R = 4 (23.37 dB) is close to the paper's 23.35 dB.
+3. **Brain: no model beats zero-filling.** Fixed and Baseline are 2.7 to 4.9 dB worse than no network; MA-RECON is 0.0 to 2.5 dB worse. The paper never reports zero-filled numbers, so this is not visible there.
+4. **At R = 8 the gains on knee are small** (0.0 to 0.4 dB over zero-filling).
 
-**Main takeaway:** The results suggest that much of MA-RECON's observed cross-anatomy advantage in this experimental setup is associated with robustness to signal-strength differences. After signal-strength normalisation and data consistency are incorporated and the models are retrained, the Baseline performs nearly as well as MA-RECON on brain.
+The paper's own numbers (PSNR, MA-RECON / Baseline / Fixed): knee random R = 4: 30.23 / 30.08 / 29.47; brain R = 4: 29.92 / 23.35 / 22.23.
 
-This is an interpretation supported by the experiments, not a universal claim that mask awareness is unnecessary.
+### Q4: why brain fails (diagnosis)
+
+**Signal strength.** Scan-level signal strength is $r = \sqrt{\tfrac{1}{N}\sum_{u,v}|k[u,v]|^2}$. By Parseval it is also the RMS of the image, so it measures overall brightness. Brain k-space is about **3× weaker** than the knee training data. Medians over all scans (`analysis/signal_strength.py`; values in the units of the compact files):
+
+| Measure (median over scans) | Knee training (275 scans) | Brain (86 scans) | Knee ÷ brain |
+|---|---|---|---|
+| RMS of all k-space | 5.56e-5 | 1.71e-5 | 3.2× |
+| RMS of the central 4% of columns | 2.58e-4 | 8.20e-5 | 3.1× |
+| Image peak | 3.31e-4 | 9.40e-5 | 3.5× |
+
+An earlier version of `RESULTS.md` gave 3.5e-5 vs 1.7e-5 for the RMS (about 2×) from a sample of 25 scans per set; the table above uses every scan and supersedes it.
+
+The normalisation reference is $r_{ref} = 3.56 \times 10^{-4}$, the median over 40 knee training scans (these 40 are brighter than the median knee training scan). For brain, the median scan factor is $s = r_{ref}/r_{scan} = 4.3$ (range 1.1 to 18); knee training scans have $s$ from 0.29 to 4.8. The networks never saw brain-level signal strength in training, so their correction is the wrong size for brain data.
+
+**Scale test.** We took 12 knee test slices from 6 scans and multiplied their k-space by s. We measured how much each Q3 model's correction (output minus input) changed. Exact scaling would change it by |s − 1|.
+
+| s | Baseline correction change | MA-RECON correction change | Exact scaling |
+|---|---|---|---|
+| 0.2 | 0.2% | 86% | 80% |
+| 0.4 | 0.2% | 68% | 60% |
+| 2.5 | 0.4% | 188% | 150% |
+
+Interpretation: the Baseline's first layer is a convolution followed by instance normalisation, which divides out any global scale, so it adds a knee-sized correction to weaker brain data. MA-RECON's 0/1 mask channel does not scale with the data, which breaks that invariance, so its correction scales close to proportionally. This is a small diagnostic on 12 slices, not a large-sample result. Output: `analysis/out/scale_check.txt`.
+
+### Data-consistency check
+
+`analysis/verify_dc.py` checks data consistency on 4 knee test and 4 brain evaluation settings (404 slices per model):
+
+- With DC (retrained models), every measured value equals the scanner's value to float32 round-off. The change in the log-scaled representation is exactly 0, and the largest error in complex k-space is at most $1.4 \times 10^{-7}$ of the slice's largest $|k|$.
+- Without DC (the original Q3 models, as in the authors' code), the networks change the measured lines by 4 to 8% on knee and 16 to 52% on brain (median slice).
+
+### Q4: test-time fixes
+
+Two fixes, implemented in `marecon/metrics.py` and enabled with flags of `marecon.evaluate`:
+
+- **`--dc` (data consistency):** after the network, put the measured k-space lines back unchanged.
+- **`--norm scan` (brightness normalisation):** before the network, scale each scan so the RMS of its always-sampled central 4% of k-space columns matches the median of 40 knee training scans; undo the scaling after the network. This uses only measured data, so it is valid at test time. A per-slice version (`--norm slice`) gave similar numbers on a 10-scan check.
+
+Brain PSNR (dB): no fix / dc / norm / norm + dc
+
+| Mask | R | ZF | Fixed | Baseline | MA-RECON |
+|---|---|---|---|---|---|
+| equispaced | 4 | 28.38 | 24.09 / 25.01 / 28.53 / 28.61 | 25.69 / 26.54 / 28.93 / 28.95 | 28.36 / 28.88 / 28.96 / **29.07** |
+| random | 4 | 28.27 | 24.29 / 24.94 / 28.28 / 28.35 | 23.37 / 24.39 / 28.43 / 28.56 | 25.75 / 27.69 / 28.32 / **28.65** |
+| equispaced | 8 | 25.43 | 21.54 / 21.97 / 25.36 / 25.39 | 22.32 / 22.76 / 25.52 / **25.53** | 24.73 / 25.13 / 25.44 / **25.53** |
+| random | 8 | 25.28 | 21.73 / 22.17 / 25.23 / 25.25 | 20.58 / 21.08 / 25.23 / 25.28 | 23.59 / 24.55 / 25.18 / **25.31** |
+
+Knee test PSNR (dB) with the same fixes at test time: knee is slightly worse in most rows (up to −0.55 dB at R = 4 for Fixed and Baseline, −0.3 dB for MA-RECON), because these models were trained without the fixes. Full tables, including SSIM, are in `RESULTS.md`.
+
+Findings:
+
+1. **Brightness is the main cause of the brain failure.** Normalisation alone lifts brain PSNR by 3.2 to 5.1 dB for Baseline and 3.5 to 4.4 dB for Fixed. Data consistency alone helps less (0.4 to 1.0 dB for those two, 0.4 to 1.9 dB for MA-RECON).
+2. **With both fixes, MA-RECON's brain advantage almost disappears** (0.00 to 0.12 dB). MA-RECON gains only 0.6 to 2.6 dB from normalisation, while Baseline gains 3.2 to 5.1 dB. Most of the cross-anatomy gain the paper credits to mask awareness is robustness to the brightness shift.
+3. **Even with both fixes, the old models barely beat zero-filling on brain** (+0.1 to +0.7 dB at R = 4; −0.04 to +0.10 dB at R = 8).
+
+### Q4 part 2: retraining with both fixes built in
+
+Baseline and MA-RECON were retrained with `--norm scan --dc` inside the model (`run_q4_train.sh`), with otherwise identical settings. Old = Q3 model, no fix. Old + fixes = Q3 model with both fixes at test time only. Retrained = new model.
+
+| Test set | Mask | R | ZF | Old Base / MA | Old + fixes Base / MA | Retrained Base / MA |
+|---|---|---|---|---|---|---|
+| Brain | equispaced | 4 | 28.38 | 25.69 / 28.36 | 28.95 / **29.07** | 28.97 / 28.94 |
+| Brain | random | 4 | 28.27 | 23.37 / 25.75 | 28.56 / 28.65 | **28.81** / 28.77 |
+| Brain | equispaced | 8 | 25.43 | 22.32 / 24.73 | 25.53 / 25.53 | 25.61 / **25.64** |
+| Brain | random | 8 | 25.28 | 20.58 / 23.59 | 25.28 / 25.31 | 25.45 / **25.46** |
+| Knee | equispaced | 4 | 29.29 | 30.39 / **30.42** | 29.84 / 30.13 | 30.22 / 30.29 |
+| Knee | random | 4 | 29.23 | 29.58 / 29.56 | 29.39 / 29.64 | 29.89 / **29.91** |
+| Knee | equispaced | 8 | 26.71 | 27.10 / 27.02 | 26.93 / 26.85 | 27.15 / **27.29** |
+| Knee | random | 8 | 26.53 | 26.44 / 26.62 | 26.65 / 26.58 | 26.98 / **27.06** |
+
+SSIM for the retrained models (Baseline / MA-RECON): brain equispaced R = 4 0.746 / 0.738; brain random R = 4 0.752 / 0.740; brain equispaced R = 8 0.683 / 0.675; brain random R = 8 0.681 / 0.671; knee equispaced R = 4 0.671 / 0.673; knee random R = 4 0.665 / 0.665; knee equispaced R = 8 0.567 / 0.570; knee random R = 8 0.562 / 0.564.
+
+**Paired per-scan comparison, MA-RECON minus Baseline** (mean ± standard error; share of scans where MA-RECON wins; paired t-test p-value):
+
+| Test set | Mask | R | Old models (no fix) | Retrained with fixes |
+|---|---|---|---|---|
+| Brain | equispaced | 4 | +2.67 ± 0.24 dB, 86%, p = 3e-18 | −0.04 ± 0.01 dB, 28%, p = 0.003 |
+| Brain | random | 4 | +2.39 ± 0.20 dB, 85%, p = 8e-20 | −0.04 ± 0.01 dB, 27%, p = 1e-5 |
+| Brain | equispaced | 8 | +2.41 ± 0.21 dB, 86%, p = 2e-18 | +0.03 ± 0.01 dB, 71%, p = 1e-4 |
+| Brain | random | 8 | +3.02 ± 0.23 dB, 97%, p = 7e-22 | +0.01 ± 0.01 dB, 57%, p = 0.05 |
+| Knee | equispaced | 4 | +0.04 ± 0.01 dB, 69%, p = 1e-6 | +0.08 ± 0.01 dB, 97%, p = 3e-15 |
+| Knee | random | 4 | −0.03 ± 0.03 dB, 43%, p = 0.3 | +0.02 ± 0.01 dB, 72%, p = 2e-4 |
+| Knee | equispaced | 8 | −0.08 ± 0.01 dB, 12%, p = 4e-13 | +0.14 ± 0.01 dB, 97%, p = 2e-20 |
+| Knee | random | 8 | +0.18 ± 0.05 dB, 48%, p = 1e-4 | +0.09 ± 0.01 dB, 86%, p = 3e-13 |
+
+The p-values show that differences are consistent across scans *for these trained networks*. Each model was trained once (one seed), so differences of about 0.1 dB could change with another training run.
+
+Findings:
+
+1. **Training with the fixes gives the best models overall.** On brain, both retrained models beat zero-filling in PSNR in all four conditions (+0.2 to +0.6 dB). The old Baseline was 2.7 to 4.9 dB below zero-filling. On knee, the retrained models gain 0.05 to 0.54 dB over the old models in the conditions they were not trained on, and lose 0.13 to 0.17 dB on the training condition (equispaced, R = 4).
+2. **With the fixes built in, MA-RECON and Baseline are equal on brain** (within ±0.04 dB). MA-RECON keeps a small, consistent edge on knee (0.02 to 0.14 dB). The paper's large cross-anatomy gain is therefore explained almost entirely by brightness: an explicit normalisation step gives the plain U-Net the same robustness.
+3. **SSIM on brain is still at or slightly below zero-filling** in three of four conditions. The networks reduce pixel error but do not improve structure on an anatomy they never saw.
+
+**Interpretation:** the results suggest that much of MA-RECON's observed cross-anatomy advantage in this setup comes from robustness to signal-strength differences, rather than from better interpolation of missing k-space. This is an interpretation supported by these experiments, not a general claim that mask awareness is unnecessary.
+
+### Loss-choice check (validation, MA-RECON, 1 to 2 epochs)
+
+Zero-filling on 20 validation scans: 28.77 dB (SSIM 0.630).
+
+| Loss | Gain over zero-filling |
+|---|---|
+| k-space L1, paper setting (lr 0.001, batch 4) | 0.00 dB |
+| k-space L1 (lr 0.01, batch 4) | 0.00 dB |
+| k-space L1 (lr 0.01, batch 1) | 0.00 dB |
+| k-space MSE (lr 0.001) | +0.41 dB |
+| **Image L1, used (lr 0.001)** | **+0.78 dB** (29.55 dB, SSIM 0.658) |
+
+Reading: under Parseval an MSE loss in k-space equals the image MSE, so it optimises PSNR. L1 has no Parseval identity; per coefficient it is minimised by the median, which for an unknown sign is about zero, i.e. the network learns to copy its input. Image L1 couples all coefficients through the inverse FFT and matches the evaluation domain. The table is recomputed from `runs_smoke/` by `analysis/loss_smoke_table.py`, which needs no data.
+
+## Where each number in the slides comes from
+
+Scripts in `analysis/` and `presentation/` recompute the slide numbers; `CHANGES.md` gives the slide-by-slide audit. "Offline" means it needs only the files in `runs/` and `runs_smoke/`.
+
+| Slide content | Script | Needs |
+|---|---|---|
+| Q3 table, test-time fixes, retrained table (slides 13, 17, 19) | `analysis/results_tables.py` | Offline |
+| Paired MA-RECON − Baseline tests (slide 20) | `analysis/paired_stats.py` | Offline |
+| Loss comparison (slide 12) | `analysis/loss_smoke_table.py` | Offline |
+| Signal strength, $r_{ref}$, $s$ (slides 14, 15) | `analysis/signal_strength.py` | Data |
+| Scale test (slide 14) | `python -m marecon.scale_check` | Data and checkpoints; output in `analysis/out/scale_check.txt` |
+| Data consistency keeps measured lines (slide 16) | `analysis/verify_dc.py` | Data and checkpoints |
+| Model file, masks and DC status vs the authors' code (slides 6, 9, 16) | `analysis/check_against_pd_recon.py` | A PD_Recon clone and PyTorch |
+| Energy curve, Parseval ratio, aliasing demo, point-spread functions, example reconstructions (slides 3, 5, 7, 8, 17) | `presentation/make_sp_figures.py`, `presentation/make_figures.py` → `fig/*.json` | Data and checkpoints |
+
+Reproduction status: the three offline scripts were re-run on a clean copy of the repository and gave output identical to the committed files in `analysis/out/`. The scripts that need data, checkpoints or the authors' code were not re-run; their committed outputs are in `analysis/out/` and `presentation/fig/`.
 
 ## Limitations
 
-- Most results use a single training run per model. Small differences may change across random seeds. The paired t-tests in `analysis/paired_stats.py` cover scan-to-scan variation only, not run-to-run variation.
+- Most results use a single training run per model. Differences of about 0.1 dB may change across random seeds. The paired t-tests cover scan-to-scan variation only, not run-to-run variation.
 - Training is limited to 10 epochs and 275 knee scans, compared with 200 epochs and 973 scans in the paper.
 - The loss differs from the original paper: image-domain L1 instead of L1 on log-k-space.
-- The brain test set differs from the paper's 1,000-slice brain evaluation.
+- The brain test set (86 scans) differs from the paper's brain evaluation.
 - No pathology-region evaluation using fastMRI+ annotations was performed.
-- The scale test uses only 12 slices from 6 scans; the data-consistency check uses 4 knee and 4 brain scans.
+- The scale test uses only 12 slices from 6 scans; the data-consistency check uses 4 knee and 4 brain settings.
 - No comparison with E2E VarNet or classical compressed-sensing methods was conducted.
 - The related-work search was preliminary; novelty claims should be made cautiously.
 
@@ -241,94 +348,61 @@ This is an interpretation supported by the experiments, not a universal claim th
 ```text
 .
 ├── marecon/                      # the method (package)
-│   ├── data.py                   # data loading, masks (make_mask), log scaling, normalisation (norm_setup)
+│   ├── data.py                   # data loading, masks (make_mask), log scaling, normalisation
 │   ├── train.py                  # training (--norm scan, --dc for the retrained models)
-│   ├── evaluate.py               # evaluation, writes runs/<model>/eval_*.csv and results*.csv
+│   ├── evaluate.py               # evaluation; writes runs/<model>/eval_*.csv and results*.csv
 │   ├── metrics.py                # reconstruct(): x s -> network -> / s -> DC; PSNR, SSIM
 │   ├── pd_recon_models.py        # the authors' model file (PD_Recon), unchanged
-│   └── scale_check.py            # input-scale diagnostic (scale test)
-├── analysis/                     # NEW: reproducibility scripts for every number in the presentation
-│   ├── results_tables.py         # PSNR / SSIM tables, Q4 stages, test-time fixes, training time
-│   ├── paired_stats.py           # per-scan paired MA-RECON - Baseline tests (mean, SE, win share, p)
-│   ├── signal_strength.py        # knee / brain signal strength, r_ref, s
-│   ├── verify_dc.py              # data consistency keeps the measured lines
-│   ├── check_against_pd_recon.py # model file, masks and DC status vs the authors' code
-│   ├── loss_smoke_table.py       # loss comparison from runs_smoke/
-│   └── out/                      # outputs of all of the above (.txt and .json), and scale_check.txt
-├── presentation/
-│   ├── MA-RECON_presentation_SP_v3.pptx / .pdf   # the presentation (final version)
-│   ├── MA-RECON_presentation_SP_revised.pptx     # its input (the team's revised deck)
-│   ├── revise_deck_v3.py         # builds v3 from the revised deck; every number read from analysis/out
-│   ├── make_figures.py           # image panels + fig/figure_numbers.json (needs data + checkpoints)
-│   ├── make_sp_figures.py        # signal-processing panels + fig/sp_numbers.json (needs data + checkpoints)
-│   ├── build_deck.py, build_deck_sp.py           # earlier deck builders (kept for reference)
-│   └── fig/                      # every picture used on the slides, and their numbers (.json)
-├── runs/                         # per-model results: config.json, history.csv, eval_*.csv, results*.csv, logs
-├── runs_smoke/                   # short test runs (loss comparison, DC smoke test)
+│   └── scale_check.py            # input-scale diagnostic
+├── analysis/                     # reproducibility scripts for the slide numbers
+│   ├── results_tables.py, paired_stats.py, loss_smoke_table.py     # offline
+│   ├── signal_strength.py, verify_dc.py                            # need data (and checkpoints)
+│   ├── check_against_pd_recon.py                                   # needs a PD_Recon clone
+│   └── out/                      # outputs of all of the above (.txt and .json)
+├── presentation/                 # v3 deck (.pptx / .pdf), builders, make_figures scripts, fig/
+├── runs/, runs_smoke/            # per-scan CSVs, histories, configs, logs (no checkpoints)
 ├── cloud_get_data.py, cloud_make_compact.py, kaggle_cell_setup.py, make_kaggle_cell.py, get_local_sample.sh
 ├── run_experiments.sh            # Q3: train + evaluate Fixed, Baseline, MA-RECON
 ├── run_q4.sh                     # Q4: test-time fixes
-├── run_q4_train.sh               # Q4: retrain with both fixes
-├── RESULTS.md                    # full result tables and discussion
-├── CHANGES.md                    # what changed in this version, and the slide-by-slide claim audit
-├── requirements.txt
-└── README.md
+├── run_q4_train.sh               # Q4 part 2: retrain with both fixes
+├── RESULTS.md, CHANGES.md, requirements.txt, README.md
 ```
 
-Not included: the fastMRI data (its licence forbids redistribution), the model checkpoints (`runs/*/best.pt`, `last.pt`; 30–60 MB each, recreated by the training scripts), and the authors' PD_Recon code (clone it, see below).
+Not included: the fastMRI data (its licence forbids redistribution), the model checkpoints (`runs/*/best.pt`, `last.pt`; recreated by the training scripts) and the authors' PD_Recon code (clone it).
 
 ## Reproducing the experiments
 
-All commands run from the repository root. Python 3.13 with the packages in `requirements.txt` (PyTorch with CUDA for training). On Windows, Git Bash runs the `.sh` scripts; they take `[data_root] [python]` arguments (defaults `data_compact` and `.venv/Scripts/python`).
+All commands run from the repository root, with the packages in `requirements.txt` (PyTorch with CUDA for training).
 
-### A. Without the data: recompute every table, test and slide number from the included results
-
-These need only the CSV / JSON files in `runs/` and `runs_smoke/`:
+**A. Without the data** (needs only `runs/` and `runs_smoke/`):
 
 ```bash
-python -m analysis.results_tables     # Q3 / Q4 / retrained tables, test-time fixes, training time
-python -m analysis.paired_stats       # per-scan paired tests (slide 20)
-python -m analysis.loss_smoke_table   # loss comparison (slide 12)
-```
-
-With a clone of the authors' code (no data needed):
-
-```bash
+python -m analysis.results_tables
+python -m analysis.paired_stats
+python -m analysis.loss_smoke_table
+# with a clone of the authors' code (and PyTorch):
 git clone https://github.com/nitzanavidan/PD_Recon
 python -m analysis.check_against_pd_recon --pd_recon PD_Recon
 ```
 
-### B. With the data: the experiments
+**B. With the data:**
 
-1. Obtain fastMRI through its official access process (knee single-coil train and val, brain multi-coil val batch 0). Put the signed download lines in a notebook secret / `links.txt`; never commit them.
-2. Download and preprocess (Kaggle or Colab): run `cloud_get_data.py`, then `cloud_make_compact.py`. Copy the resulting compact files to `data_compact/` with the subfolders `knee_train/`, `knee_val/` and `brain/`.
+1. Obtain fastMRI through its official access process (knee single-coil train and val, brain multi-coil val batch 0). Keep the signed download lines in a notebook secret or `links.txt`; never commit them.
+2. Run `cloud_get_data.py`, then `cloud_make_compact.py`, and copy the compact files to `data_compact/` with subfolders `knee_train/`, `knee_val/`, `brain/`.
 3. Train and evaluate:
 
 ```bash
-bash run_experiments.sh      # Q3: Fixed, Baseline, MA-RECON (about 1-1.5 h per model on an RTX 3050 Laptop)
+bash run_experiments.sh      # Q3: Fixed, Baseline, MA-RECON
 bash run_q4.sh               # Q4: test-time fixes on the Q3 checkpoints
-bash run_q4_train.sh         # Q4: retrain Baseline and MA-RECON with normalisation + DC
+bash run_q4_train.sh         # Q4 part 2: retrain with normalisation + DC
 python -m marecon.scale_check --data_root data_compact
-```
-
-4. Analyses that need the data and checkpoints:
-
-```bash
 python -m analysis.signal_strength --data_root data_compact
 python -m analysis.verify_dc --data_root data_compact
 ```
 
-5. Figures and presentation:
+4. Figures and deck: `PYTHONPATH=. python presentation/make_figures.py`, `PYTHONPATH=. python presentation/make_sp_figures.py`, then `python presentation/revise_deck_v3.py <input.pptx> <output.pptx>`.
 
-```bash
-PYTHONPATH=. python presentation/make_figures.py
-PYTHONPATH=. python presentation/make_sp_figures.py
-python presentation/revise_deck_v3.py presentation/MA-RECON_presentation_SP_revised.pptx presentation/MA-RECON_presentation_SP_v3.pptx
-```
-
-`revise_deck_v3.py` needs `python-pptx` (and `qrcode` only if `presentation/fig/qr_github.png` is missing). The PDF was exported from PowerPoint.
-
-Training is not bit-for-bit deterministic on GPU, so retrained models can differ slightly from the included results; part A always reproduces the included numbers exactly.
+Training is not bit-for-bit deterministic on a GPU, so retrained models can differ slightly from the included results; part A reproduces the included numbers exactly.
 
 ## Data usage and privacy
 
@@ -358,16 +432,27 @@ The fastMRI data is intended for research and educational use under its applicab
 | Term | Meaning |
 |---|---|
 | **k-space** | Two-dimensional spatial-frequency representation of an MRI image. |
-| **Undersampling** | Measuring only a subset of available k-space locations or lines. |
-| **Acceleration factor ($R$)** | Describes the reduction in acquired samples; this project evaluates $R = 4$ and $R = 8$. |
-| **Sampling mask ($M$)** | Binary indicator of measured and missing k-space locations. |
+| **Undersampling** | Measuring only a subset of available k-space lines. |
+| **Acceleration factor ($R$)** | Ratio of full to measured lines; this project evaluates $R = 4$ and $R = 8$. |
+| **Sampling mask ($M$)** | Binary indicator of measured and missing k-space lines. |
 | **Zero-filled reconstruction** | Reconstruction after setting unmeasured k-space values to zero. |
+| **Aliasing** | Overlapping or shifted copies in the image caused by regular k-space gaps. |
 | **Data consistency (DC)** | Enforcing that measured k-space values remain unchanged. |
-| **Signal strength ($r$), scale factor ($s$)** | RMS of a scan's k-space; $s = r_{ref} / r_{scan}$ brings a scan to the knee reference level. |
-| **PSNR** | Peak signal-to-noise ratio, reported in decibels. |
+| **PSNR** | Peak signal-to-noise ratio, in decibels. |
 | **SSIM** | Structural similarity index. |
+| **Parseval's theorem** | Energy is equal in k-space and image space for an orthonormal FFT. |
 | **Distribution shift** | Difference between training and test data; here, knee training data versus brain test data. |
-| **Instance normalisation** | Feature-normalisation operation that can reduce sensitivity to overall feature scale. |
+| **Instance normalisation** | Feature normalisation that removes overall feature scale, and so can make a network blind to global brightness. |
+
+## Team contributions
+
+| Team member and role | Experimental workstream and tasks | Primary contribution |
+|---|---|---|
+| **Kamarsu Srikar Prakash** (`24AI10029`)<br>*Reproduction & Baseline Evaluation* | • Audited MA-RECON paper & `PD_Recon` code<br>• Rewrote data, train & eval scripts (`marecon/`)<br>• Trained Fixed, Baseline & MA-RECON on knee splits<br>• Added zero-filled reference & exposed brain failure | Reproducible baseline showing MA-RECON's brain gain still trails plain zero-filling. |
+| **Purna Sai Anumandla** (`24AI10017`)<br>*Failure Diagnosis & Test-Time Fixes* | • Measured knee vs. brain k-space RMS (n=25 scans)<br>• Identified commented-out `DataConsist` in released code<br>• Implemented `--norm scan` (central 4%) & `--dc`<br>• Ran 72-run test-time sweep without retraining | Input-scale diagnosis and measured-only test-time fixes shrinking brain gap to 0.00–0.12 dB. |
+| **Sai Dharanidhar Ram Putha** (`24AI10004`)<br>*Retraining, Statistics & Scale Test* | • Retrained Baseline & MA-RECON with `--norm scan --dc`<br>• Analysed paired per-scan PSNR t-tests (`n=86`, `n=58`)<br>• Ran 12-slice (6-scan) input-scaling robustness experiment<br>• Investigated `InstanceNorm` vs. 0/1 mask mechanism | Demonstrating post-fix brain parity (≤ 0.04 dB) and testing the scale-anchoring mechanism. |
+
+The 25-scan RMS measurement was the first diagnosis; `analysis/signal_strength.py` later recomputed it on all scans (275 knee, 86 brain), and those values are the ones reported above.
 
 ## Acknowledgements
 
